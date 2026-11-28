@@ -1,0 +1,33 @@
+# IdleQuest Desktop Wrapper
+
+An Electron launcher for [IdleQuest](https://idlequest.net/). It loads the live game and provides tabs, grid and focus layouts, and locally stored sign-in using Electron's secure storage when available.
+
+## Run locally
+
+Use Node.js 24 or newer. Generate assets from your EverQuest client with the [IdleQuest Extractor](https://github.com/brynnb/idlequest-extractor). Point the wrapper to the extractor's exact `--out-dir`, the directory containing `version.txt`.
+
+```sh
+npm ci
+export IDLEQUEST_EXTRACTED_ASSETS="/path/to/extractor/output"
+npm start
+```
+
+In PowerShell, set the path with `$env:IDLEQUEST_EXTRACTED_ASSETS = 'C:\path\to\extractor\output'`. You can also start the wrapper without setting an asset path.
+
+The wrapper uses local files whose size and SHA-256 match the live release manifest. Missing or different files, including custom models, zone data, and web UI artwork, download on demand from IdleQuest and its asset CDN. The game and its normal web cache handle these downloads. An internet connection is required to play.
+
+## Package locally
+
+```sh
+npm run build
+```
+
+Build on the target operating system for its installer or archive. Outputs go to `dist/`. If `IDLEQUEST_EXTRACTED_ASSETS` is set at build time, the package includes the eligible extracted assets. Without it, the package loads assets online. `npm run build -- --dir` makes an unpacked build for testing.
+
+These self-built packages use a separate application identity and profile from the official IdleQuest desktop client. Rebuild locally to update the wrapper. The hosted game updates independently.
+
+## Test
+
+```sh
+npm test
+```

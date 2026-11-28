@@ -1,0 +1,54 @@
+{
+  "name": "idlequest-desktop-wrapper",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Standalone Electron wrapper for IdleQuest",
+  "author": "Brynn",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --config electron-builder.config.cjs --publish never",
+    "postinstall": "install-electron",
+    "test": "node --test *.test.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "net.idlequest.desktop.wrapper",
+    "files": [
+      "main.cjs",
+      "layout.cjs",
+      "session-login.cjs",
+      "remembered-login.cjs",
+      "web-index.cjs",
+      "asset-paths.cjs",
+      "local-assets.cjs",
+      "*-preload.cjs",
+      "shell.*",
+      "icons/icon.png"
+    ],
+    "icon": "icons/icon.png",
+    "linux": {
+      "target": [
+        "deb"
+      ],
+      "category": "Game",
+      "maintainer": "IdleQuest"
+    },
+    "mac": {
+      "target": [
+        "zip"
+      ],
+      "category": "public.app-category.role-playing-games"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    }
+  },
+  "homepage": "https://idlequest.net/",
+  "productName": "IdleQuest Desktop Wrapper"
+}

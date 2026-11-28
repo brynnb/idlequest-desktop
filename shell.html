@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IdleQuest sessions</title>
+    <link rel="stylesheet" href="./shell.css">
+    <script src="./shell.js" defer></script>
+</head>
+<body>
+    <nav aria-label="Game sessions">
+        <div class="sessions">
+            <div id="tabs" role="tablist" aria-label="IdleQuest sessions"></div>
+            <button id="new-tab" class="icon-button" type="button" aria-label="New session" title="New session">
+                <span class="plus-icon" aria-hidden="true"></span>
+            </button>
+        </div>
+        <div class="layouts">
+            <button id="grid" class="icon-button" type="button" aria-label="Grid view" aria-pressed="false" title="Show all sessions in a grid">
+                <span class="grid-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </button>
+            <button id="focus-layout" class="icon-button" type="button" aria-label="Focus view" aria-pressed="false" title="Focus view">
+                <span class="focus-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+            </button>
+        </div>
+    </nav>
+    <button id="new-pane" class="icon-button" type="button" aria-label="Open session here" title="Open session here" hidden>
+        <span class="plus-icon" aria-hidden="true"></span>
+    </button>
+</body>
+</html>
