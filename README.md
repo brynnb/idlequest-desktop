@@ -42,3 +42,7 @@ Each installer or archive gets a matching `.sha256` file in `dist/`. The checksu
 ```sh
 npm test
 ```
+
+## License
+
+The desktop wrapper source is available under the [MIT License](LICENSE).
