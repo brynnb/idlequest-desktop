@@ -11,8 +11,8 @@ if (process.isMainFrame) {
     login: {
       remember: {
         available: () => ipcRenderer.invoke('game:remember-available'),
-        takeAtStartup: () => ipcRenderer.invoke('game:remember-take'),
-        store: (token, restoring) => ipcRenderer.invoke('game:remember-store', token, restoring),
+        restore: browserId => ipcRenderer.invoke('game:remember-restore', browserId),
+        enroll: (browserId, ticket, restoring) => ipcRenderer.invoke('game:remember-enroll', browserId, ticket, restoring),
         forget: (expired = false) => ipcRenderer.invoke('game:remember-forget', expired),
       },
       takeTicket: () => ipcRenderer.invoke('game:take-login-ticket'),

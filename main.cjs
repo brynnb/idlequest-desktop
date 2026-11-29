@@ -291,10 +291,15 @@ function createWorkspace() {
   ipcMain.on('shell:layout', (event, mode) => {
     if (fromShell(event) && (mode === 'grid' || mode === 'focus')) toggleLayout(mode);
   });
-  ipcMain.handle('game:remember-available', event => Boolean(fromGame(event)) && remembered.available());
-  ipcMain.handle('game:remember-take', event => remembered.takeAtStartup(fromGame(event)));
-  ipcMain.handle('game:remember-store', (event, token, restoring) => remembered.store(fromGame(event), token, restoring === true));
-  ipcMain.handle('game:remember-forget', (event, expired) => remembered.forget(fromGame(event), expired === true));
+  function fromPlay(event) {
+    const tab = fromGame(event);
+    if (tab && new URL(event.senderFrame.url).pathname.replace(/\/+$/, '') === '/play') return tab;
+  }
+  ipcMain.handle('game:remember-available', event => Boolean(fromPlay(event)) && remembered.available());
+  ipcMain.handle('game:remember-restore', (event, browserId) => remembered.restore(fromPlay(event), browserId));
+  ipcMain.handle('game:remember-enroll', (event, browserId, ticket, restoring) =>
+    remembered.enroll(fromPlay(event), browserId, ticket, restoring === true));
+  ipcMain.handle('game:remember-forget', (event, expired) => remembered.forget(fromPlay(event), expired === true));
   ipcMain.handle('game:take-login-ticket', event => {
     const tab = fromGame(event);
     return tab ? login.take(tab) : null;
