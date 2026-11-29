@@ -1,6 +1,17 @@
-# IdleQuest Desktop Wrapper
+# IdleQuest Desktop Client Wrapper
 
-An Electron launcher for [IdleQuest](https://idlequest.net/). It loads the live game and provides tabs, grid and focus layouts, and locally stored sign-in using Electron's secure storage when available.
+An Electron launcher for [IdleQuest](https://idlequest.net/). It loads the live game and provides tabs, grid and focus layouts, and locally stored sign-in using Electron's secure storage when available. This repo doesn't contain IdleQuest's actual gameplay code, but rather just the wrapper that goes around it for the desktop client. 
+
+[IdleQuest](https://idlequest.net/) is a browser-based recreation of EverQuest with idle-game mechanics.
+
+This repository does not include any files or assets from the EverQuest client. This project is not affiliated with, endorsed by, or connected to Daybreak Game Company LLC or any of its subsidiaries. EverQuest is a registered trademark of Daybreak Game Company LLC.
+
+<img width="2648" height="1768" alt="image" src="https://github.com/user-attachments/assets/2438e583-197e-4ad3-aa20-dbaec03050f9" />
+<img width="2648" height="1768" alt="image" src="https://github.com/user-attachments/assets/022160f3-7524-4f8f-897f-b814393e0ad6" />
+<img width="2648" height="1768" alt="image" src="https://github.com/user-attachments/assets/60b49422-7d2a-4ed5-86ff-fbc55f9a1d8b" />
+
+
+
 
 ## Run locally
 
